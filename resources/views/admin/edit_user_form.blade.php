@@ -173,7 +173,7 @@
                                 <!-- /.card-body -->
 
                                 <div class="card-footer">
-                                    <button type="submit" class="btn btn-primary" id="bt" >MODIFIER LE MOT DE PASSE</button>
+                                    <button type="submit" class="btn btn-primary"  >MODIFIER LE MOT DE PASSE</button>
                                 </div>
                                 <script type="text/javascript">
                                             
