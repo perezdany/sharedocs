@@ -22,6 +22,8 @@ class FileController extends Controller
             ->orderBy('mis_en_ligne', 'DESC')
             ->limit(3)
             ->get(['fichiers.*', 'folders.nom_folder']);
+
+        //dd($get);
         return $get;
       
     }

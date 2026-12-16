@@ -17,11 +17,11 @@
           @endif
           <div class="form-group">
             <input type="email" class="form-control" placeholder="Email" name="login" maxlength="50">
-            <span class="fa fa-envelope form-control-feedback"></span>
+            <!--<span class="fa fa-envelope form-control-feedback"></span>-->
           </div>
           <div class="form-group ">
             <input type="password" class="form-control" placeholder="Mot de passe" name="password" maxlength="16">
-            <span class="fa fa-lock form-control-feedback"></span>
+             <!--<span class="fa fa-lock form-control-feedback"></span>-->
           </div>
 
           <div class="row">

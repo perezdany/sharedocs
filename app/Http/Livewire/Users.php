@@ -102,12 +102,12 @@ class Users extends Component
             'count_login' => 0,
        ]);
 
-            $url = "https://share-docs.grsci.co/";
+            /*$url = "https://share-docs.grsci.co/";
             $email = $this->AddUser['email'];
             $data = ['url' => $url, 'email' => $email ];
             //dd($data['url']);
            
-            Mail::to($email)->send(new  NotificationNouveauCompte($data));
+            Mail::to($email)->send(new  NotificationNouveauCompte($data));*/
         
 
 

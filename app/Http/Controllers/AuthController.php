@@ -49,6 +49,9 @@ class AuthController extends Controller
                     
                     if (Auth::guard('web')->attempt(['email' => $request->login, 'password' => $request->password, ])) 
                     {
+                        $request->session()->regenerate();//regeneger la session
+                        $request->session()->regenerateToken();
+                        return redirect()->route('home'); //si l'utilisateur était sur une ancienne page après la connexion ca le renvoi la bas dans le cas contraire sur la page d'accueil welcome
                         //ON le deconnecte 
                         Auth::logout();
 

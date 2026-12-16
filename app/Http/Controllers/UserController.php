@@ -51,7 +51,7 @@ class UserController extends Controller
 
     public function EditUser(Request $request)
     {
-       
+      
         $affected = DB::table('users')
         ->where('users.id', '=', $request->id_user)
        

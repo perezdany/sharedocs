@@ -114,14 +114,15 @@ class Mfichiers extends Component
         ->update([
             'online'=>  1, 
             'mis_en_ligne' => date('Y-m-d'),
-            'groupe_user' => $this->groupe,
+            //'groupe_user' => $this->groupe,
             ]);
 
         if($this->groupe == null)
         {
-           
+            //dd('ici');
             //ON VA ENVOYER LE MAIL A TOUS LE MONDE
             $users = User::all();
+            //dd($users);
             $url = "127.0.0.1:8000";
             $data = ['url' => $url];
             foreach($users as $user)
@@ -132,9 +133,10 @@ class Mfichiers extends Component
         }
         else
         {
-           // dd('idi');
+            
+            //dd('la');
            //SI IL VEUT PARTAGER ET AUX MEMBRES ET AUX MEMBRES D'HONNEUR
-           if($this->groupe == "100")
+           if($this->groupe == "2")
            {
                 $users_get = DB::table('users')->where('groupes_id', 2)->get();
                 $url = "127.0.0.1:8000";

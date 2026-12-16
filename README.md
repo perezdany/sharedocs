@@ -1,64 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+SHAREDOCS
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plateforme web développée avec Laravel dédiée au partage centralisé et sécurisé de documents éditoriaux et institutionnels (revues de presse, bulletins d'information et publications thématiques) classés par thématiques (politique, économique, sociopolitique, etc.) et accessibles à un groupe d'utilisateurs structuré par rôles et habilitations.
 
-## About Laravel
+🎯 Objectif du projet
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Faciliter la diffusion rapide, structurée et contrôlée de documents récurrents organisés par thématiques (politique, économique, sociopolitique, etc.) à différents niveaux d'utilisateurs, tout en garantissant une authentification fiable par e-mail et une gestion claire des droits d'accès et de contribution.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+✨ Fonctionnalités principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Classement thématique des documents : organisation des revues de presse, bulletins d'infos et publications similaires selon des thèmes tels que politique, économique et sociopolitique.
 
-## Learning Laravel
+Authentification par code de vérification (OTP par e-mail) : connexion sécurisée via l'adresse e-mail de l'utilisateur avec envoi d'un code de vérification unique.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Gestion des rôles utilisateurs : classification des comptes selon différents profils et groupes (Admin, Membre d'honneur, Direction, Membre).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Consultation et téléchargement de documents : accès aux fichiers par thématique, avec possibilité de téléchargement direct et suivi du statut de mise en ligne selon les droits attribués.
 
-## Laravel Sponsors
+Gestion des habilitations (ajout, modification, suppression, etc.) : contrôle des permissions via un système de rôles et d'habilitations individuelles attribuées aux utilisateurs.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+🗄️ Architecture de la base de données & migrations
 
-### Premium Partners
+La base de données relationnelle est structurée autour des tables et vues suivantes, accompagnées de migrations Laravel dédiées :
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+Tables principales :
 
-## Contributing
+folders : gestion des dossiers thématiques (ex. Socio-Politique, Economie) et de leurs descriptions.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+fichiers : métadonnées des documents (nom, path, date_creation, mis_en_ligne, statut online), rattachés à un dossier (folder_id) et à un utilisateur (user_id).
 
-## Code of Conduct
+users : informations des utilisateurs (nom_prenoms, fonction, entreprise, email, password, telephone), statut d'activation (active), jeton/code de connexion (login_token), compteur de connexions (count_login) et rattachement à un groupe (groupes_id).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+groupes : groupes/rôles utilisateurs (Admin, Membre d'honneur, Direction, Membre).
 
-## Security Vulnerabilities
+permissions & permission_user : gestion des permissions spécifiques (ex. Ecriture, Suppression, Procuration) associées aux utilisateurs.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Vues SQL (intégrées via migrations) :
 
-## License
+fichier_dossiers : vue consolidant les informations des fichiers avec le nom du dossier thématique (nom_folder) associé.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+user_groups : vue regroupant les informations des utilisateurs avec le titre de leur groupe (titre).
+
+🛠️ Stack technique
+
+Framework backend : Laravel (PHP)
+
+Base de données : MySQL / MariaDB (avec migrations Laravel et vues SQL)
+
+Interface / Front-end : [À préciser : ex. Blade / Bootstrap / Tailwind CSS]
+
+Messagerie / Envoi de codes : [À préciser : ex. SMTP / service mail Laravel]
+
+Stockage des fichiers : [À préciser : ex. stockage local sécurisé / disque storage Laravel]
+
+🔐 Sécurité et exploitation
+
+Vérification d'identité par e-mail : validation de l'accès via un code envoyé sur la boîte e-mail de l'utilisateur (login_token) et suivi d'activation des comptes.
+
+Contrôle d'accès basé sur les rôles et habilitations : séparation des profils utilisateurs et gestion granulaire des permissions (Ecriture, Suppression, Procuration, etc.) ainsi que des contraintes relationnelles en base.
+
+Hygiène du dépôt et configuration : exclusion des fichiers sensibles (.env, clés, identifiants et fichiers utilisateurs locaux) du contrôle de version.
+
+🚀 Installation locale (aperçu)
+
+Cloner le dépôt :
+
+git clone [URL_DU_DEPOT_SHAREDOCS]
+cd [NOM_DU_DOSSIER]
+
+
+Installer les dépendances PHP (et front-end si applicable) :
+
+composer install
+
+
+Configurer l'environnement :
+
+cp .env.example .env
+php artisan key:generate
+
+
+Configurer la base de données et l'envoi d'e-mails dans le fichier .env, puis lancer les migrations (tables et vues) :
+
+php artisan migrate
+
+
+📸 Aperçu
+
+Ajoutez ici 2 à 3 captures d'écran anonymisées (connexion par code e-mail, classement par thèmes politique/économique/sociopolitique, gestion des rôles/permissions et téléchargement de fichiers) dans un dossier docs/ ou screenshots/.
+
+👤 Auteur
+
+Kacou Daniel Perez — Développeur Web, Création de Contenu & Sécurité Systèmes
