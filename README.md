@@ -84,10 +84,6 @@ Configurer la base de données et l'envoi d'e-mails dans le fichier .env, puis l
 php artisan migrate
 
 
-📸 Aperçu
-
-Ajoutez ici 2 à 3 captures d'écran anonymisées (connexion par code e-mail, classement par thèmes politique/économique/sociopolitique, gestion des rôles/permissions et téléchargement de fichiers) dans un dossier docs/ ou screenshots/.
-
 👤 Auteur
 
 Kacou Daniel Perez — Développeur Web, Création de Contenu & Sécurité Systèmes
