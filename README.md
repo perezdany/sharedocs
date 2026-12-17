@@ -64,8 +64,8 @@ Hygiène du dépôt et configuration : exclusion des fichiers sensibles (.env, c
 
 Cloner le dépôt :
 
-git clone [URL_DU_DEPOT_SHAREDOCS]
-cd [NOM_DU_DOSSIER]
+git clone [[URL_DU_DEPOT_SHAREDOCS]](https://github.com/perezdany/sharedocs)
+cd sharedocs
 
 
 Installer les dépendances PHP (et front-end si applicable) :
